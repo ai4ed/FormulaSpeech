@@ -1,0 +1,1 @@
+This directory contains all models used in this project, such as base model GLM-4-Voice, ASR model Paraformer-zh, Whisper-Large-v3, and so on.

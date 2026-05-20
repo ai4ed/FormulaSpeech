@@ -1,0 +1,79 @@
+# Inference Configuration File
+
+# Model paths
+model_path: "/path/to/glm-4-voice-9b"
+lora_path: null  # Path to LoRA checkpoint, set to null to use base model only
+
+# Generation parameters
+generation:
+  max_tokens: 512
+  temperature: 0.2
+  top_p: 0.95
+  do_sample: true
+  pad_token_id: 151329
+  eos_token_id: 151336
+  stop_sequences: ["<|user|>", "\n"]
+
+# Model configuration
+model_config:
+  trust_remote_code: true
+  torch_dtype: "bfloat16"
+  device_map: "auto"
+  use_cache: false
+
+# Tokenizer configuration
+tokenizer_config:
+  padding_side: "left"
+  trust_remote_code: true
+
+# Role tokens
+role_tokens:
+  user: "<|user|>\n"
+  assistant: "<|assistant|>streaming_transcription\n"
+  system: "<|system|>\n"
+
+# System prompt (optional)
+system_prompt: "User will provide you with a text instruction. Do it step by step. First, think about the instruction and respond in a interleaved manner, with 13 text token followed by 26 audio tokens."
+
+# Audio processing settings
+audio_processing:
+  # Audio token pattern for extraction
+  audio_token_pattern: "<\\|audio_\\d+\\|>"
+  
+  # Request timeout for token2audio service (seconds)
+  request_timeout: 60
+  
+  # Max retries for audio conversion
+  max_retries: 3
+
+# Batch inference settings
+batch_inference:
+  batch_size: 8
+  show_progress: true
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+# Output settings
+output:
+  # Whether to save generated text
+  save_text: true
+  
+  # Whether to save audio files
+  save_audio: true
+  
+  # Output directory for generated files
+  output_dir: "./output/inference"
+  
+  # Whether to include generation metadata
+  include_metadata: true
+
+# Performance settings
+performance:
+  # Enable GPU memory optimization
+  optimize_gpu_memory: true
+  
+  # Clear cache between inferences
+  clear_cache: true

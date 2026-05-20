@@ -1,0 +1,94 @@
+# RL Training Configuration File
+
+# Model and data paths
+model_dir: "/path/to/glm-4-voice-9b"
+data_file: "/path/to/rl_training_data.parquet"
+output_dir: "./output/rl_training"
+
+# Training mode configuration
+training_mode: "new_lora"  # Options: "load_lora", "new_lora", "full_finetune"
+lora_dir: null  # Path to existing LoRA weights (for "load_lora" mode)
+full_finetune_scope: "transformer_output"  # Options: "all_layers", "transformer_output", "output_only"
+
+# LoRA configuration (for "new_lora" mode)
+lora_config:
+  r: 64
+  lora_alpha: 128
+  target_modules: ["query_key_value"]
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+# System prompt
+system_prompt: "User will provide you with a text instruction. Do it step by step. First, think about the instruction and respond in a interleaved manner, with 13 text token followed by 26 audio tokens."
+
+# Generation parameters
+generation_params:
+  top_p: 0.95
+  temperature: 0.6
+  max_new_tokens: 512
+  do_sample: true
+  max_length: 1024
+
+# GRPO training configuration
+grpo_config:
+  # Learning rate settings
+  learning_rate: 1.0e-6
+  weight_decay: 0.01
+  warmup_ratio: 0.01
+  max_grad_norm: 1.0
+  
+  # GRPO specific parameters
+  epsilon: 0.20
+  epsilon_high: 0.28
+  delta: 1.5
+  loss_type: "bnpo"
+  mask_truncated_completions: true
+  
+  # Scheduler and optimizer
+  lr_scheduler_type: "cosine"
+  optim: "adamw_torch"
+  
+  # Training parameters
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 8
+  num_generations: 8
+  max_prompt_length: 256
+  max_completion_length: 512
+  num_train_epochs: 10
+  
+  # Logging and saving
+  logging_steps: 1
+  save_strategy: "steps"
+  save_steps: 200
+  log_level: "info"
+  logging_strategy: "steps"
+  
+  # Experiment tracking
+  report_to: "wandb"
+
+# Reward function configuration
+reward_functions:
+  - name: "reward_res_dup_ngram"
+    enabled: true
+    params:
+      n: 2
+      threshold: 0.05
+  
+  - name: "reward_formula_reading"
+    enabled: true
+    params:
+      max_retries: 3
+      eval_temperature: 0.1
+
+# Data processing settings
+data_processing:
+  max_seq_length: 1024
+  filter_quantile: 0.9
+
+# Model configuration
+model_config:
+  torch_dtype: "bfloat16"
+  device_map: "auto"
+  use_cache: false
+  trust_remote_code: true

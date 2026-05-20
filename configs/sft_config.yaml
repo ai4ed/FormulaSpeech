@@ -1,0 +1,85 @@
+# SFT Training Configuration File
+
+# Data configuration
+data_config:
+  train_file: "sample_data/train_sample.jsonl"
+  val_file: "sample_data/eval_sample.jsonl"
+  test_file: null
+  num_proc: 4
+
+# Model input/output length limits
+max_input_length: 512
+max_output_length: 512
+combine: true
+freezeV: false
+
+# LoRA configuration
+peft_config:
+  peft_type: "LORA"
+  r: 64
+  lora_alpha: 128
+  target_modules: ["query_key_value"]
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+# Training arguments
+training_args:
+  # Basic training settings
+  output_dir: "./output/sft_training"
+  overwrite_output_dir: true
+  
+  # Training parameters
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  
+  # Learning rate and optimization
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  
+  # Scheduler
+  lr_scheduler_type: "cosine"
+  
+  # Evaluation settings
+  do_eval: true
+  evaluation_strategy: "steps"
+  eval_steps: 200
+  
+  # Saving settings
+  save_strategy: "steps"
+  save_steps: 200
+  save_total_limit: 3
+  
+  # Logging settings
+  logging_strategy: "steps"
+  logging_steps: 10
+  
+  # Generation settings for evaluation
+  predict_with_generate: true
+  generation_config:
+    max_new_tokens: 512
+    temperature: 0.2
+    top_p: 0.95
+    do_sample: true
+    
+  # Data loading
+  dataloader_num_workers: 4
+  dataloader_pin_memory: true
+  
+  # Mixed precision training
+  fp16: false
+  bf16: true
+  
+  # Other settings
+  remove_unused_columns: false
+  label_names: ["labels"]
+  
+  # Reproducibility
+  seed: 42
+  
+  # Report to wandb (optional)
+  report_to: []

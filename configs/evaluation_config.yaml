@@ -1,0 +1,134 @@
+# Evaluation Configuration File
+
+# Input/Output paths
+input_dir: "/path/to/evaluation/data"
+output_dir: "./output/evaluation"
+audio_base_path: "/path/to/audio/files"
+
+# Data files
+data_files:
+  test_data: "test_data.jsonl"
+  
+# WER Evaluation Configuration
+wer_evaluation:
+  enabled: true
+  
+  # ASR service configuration
+  asr_services:
+    chinese:
+      model_path: "/path/to/paraformer-zh"
+      model_revision: "v2.0.4"
+      disable_update: true
+      batch_size_s: 300
+      hotword: "formula"
+    
+    english:
+      service_url: "path/to/api_service"
+      model_name: "whisper-large-v3"
+      language: "en"
+      temperature: 0.0
+      seed: 42
+      repetition_penalty: 1.3
+  
+  # Processing settings
+  batch_size: 50
+  max_retries: 3
+  retry_delay: 2.0
+
+# BLEU Evaluation Configuration
+bleu_evaluation:
+  enabled: true
+
+  # Tokenization settings
+  tokenization:
+    chinese: "character"  # character-based for Chinese
+    english: "word"       # word-based for English
+  
+  # BLEU calculation settings
+  smoothing_function: "method1"
+  
+# LLM Evaluation Configuration
+llm_evaluation:
+  enabled: true
+  
+  # LLM service configuration
+  service:
+    base_url: "path/to/api_claude"
+    model_name: "claude-4-sonnet"
+    api_key: "YOUR_API_KEY"  # Replace with actual API key
+    temperature: 0.1
+    max_tokens: 64
+  
+  # Evaluation settings
+  max_retries: 10
+  retry_delay: 1.0
+  request_delay: 0.5  # Delay between requests to avoid rate limiting
+  
+  # Scoring criteria
+  scoring:
+    excellent: 3  # Completely correct and compact
+    good: 2       # Minor errors or deviations  
+    fair: 1       # Key errors or low relevance
+    poor: 0       # Serious errors or empty result
+
+# NMOS Evaluation Configuration
+nmos_evaluation:
+  enabled: true
+  
+  # DNSMOS model configuration
+  model_path: "/path/to/dnsmos/model_v8.onnx"
+  
+  # Audio processing settings
+  audio_settings:
+    sampling_rate: 16000
+    input_length: 9.01  # seconds
+    n_mels: 120
+    frame_size: 320
+    hop_length: 160
+
+# Common evaluation settings
+common:
+  # Languages to evaluate
+  languages: ["zh", "en"]
+  
+  # Subject classification
+  subjects: ["math", "physics", "chemistry"]
+  
+  # Batch processing
+  batch_size: 50
+  
+  # Progress display
+  show_progress: true
+  
+  # Parallel processing
+  num_workers: 4
+  
+  # Output formats
+  output_formats: ["jsonl", "csv"]
+  
+  # Statistical calculations
+  statistics:
+    - "mean"
+    - "std"
+    - "min"
+    - "max"
+    - "median"
+    - "count"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  log_file: "evaluation.log"
+
+# Error handling
+error_handling:
+  # Continue processing on individual item errors
+  continue_on_error: true
+  
+  # Maximum error rate before stopping (0.0-1.0)
+  max_error_rate: 0.5
+  
+  # Save failed items for debugging
+  save_failed_items: true
+  failed_items_file: "failed_items.jsonl"
