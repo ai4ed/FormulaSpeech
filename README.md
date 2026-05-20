@@ -51,11 +51,7 @@ FormulaSpeech/
 │   └── api_interfaces.py               # Abstract API interface layer
 ├── checkpoints/                        # Training checkpoints
 │   └── formula-speech-lora/            # Trained LoRA adapter
-├── models/                            # Pre-trained models (to be downloaded)
-└── sample_data/                        # Sample data
-    ├── EduDialogue.jsonl               # Educational dialogue samples
-    ├── SciFormula.jsonl                # Scientific formula samples
-    └── audio/                          # Audio files
+└── models/                            # Pre-trained models (to be downloaded)
 ```
 
 ## Quick Start
@@ -225,7 +221,7 @@ edu_dialogue = load_dataset("Stephen-Lee/FormulaSpeech_datasets", "EduDialogue")
 math = load_dataset("Stephen-Lee/FormulaSpeech_datasets", "SciFormula")
 ```
 
-NOTE: The `sample_data/` directory contains a small set of examples for local testing. The complete dataset is hosted on HuggingFace.
+NOTE: The complete dataset is hosted on HuggingFace.
 
 ## Citation
 
