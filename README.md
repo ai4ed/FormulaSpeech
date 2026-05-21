@@ -1,6 +1,7 @@
 # Improving Scientific Formula Verbalization in Large Speech Language Models for Accessible Learning
 
 <p align="center">
+  📖 <a href=""><b>Paper (IJCAI 2026)</b></a> &nbsp;|&nbsp;
   🤗 <a href="https://huggingface.co/datasets/Stephen-Lee/FormulaSpeech_datasets"><b>Datasets</b></a> &nbsp;|&nbsp;
   🖥️ <a href="#quick-start"><b>Quick Start</b></a> &nbsp;|&nbsp;
   ©️ <a href="#citation"><b>Citation</b></a>
@@ -8,7 +9,7 @@
 
 ---
 
-This repository provides the **official implementation** of **Formula-Speech**, the first end-to-end Large Speech Language Model (LSLM) designed for scientific formula verbalization toward accessible learning. Formula-Speech is built upon GLM-4-Voice and optimized with a lightweight two-stage training framework that combines supervised fine-tuning with reinforcement learning guided by custom rewards.
+This repository provides the **official implementation** of **Formula-Speech**, which has been accepted by **IJCAI 2026**. Formula-Speech is the first end-to-end Large Speech Language Model (LSLM) designed for scientific formula verbalization toward accessible learning. It is built upon GLM-4-Voice and optimized with a lightweight two-stage training framework that combines supervised fine-tuning with reinforcement learning guided by custom rewards.
 
 ## Highlights
 
